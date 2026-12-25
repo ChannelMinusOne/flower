@@ -17,12 +17,12 @@ async function wake(bytes) {
   if (typeof DecompressionStream === "undefined") throw Error("This browser is too old to unpack the numbers. Any current one will do.");
   postMessage({ say: "read" });
   const jpeg = readJpeg(bytes);
-  if (jpeg.width !== 4096 || jpeg.height !== 4096) throw Error(`This copy is ${jpeg.width} × ${jpeg.height}. Resizing keeps the flower and loses the model. The original is 4096 × 4096.`);
+  if (jpeg.width !== 4096 || jpeg.height !== 4096) throw Error(`This copy is ${jpeg.width} × ${jpeg.height}. Resizing keeps the picture and loses the model. The original is 4096 × 4096.`);
   const grain = readGrain(jpeg), size = new DataView(grain.buffer).getUint32(0); let plain;
   try {
     if (size < 1e6 || size > grain.length - 4) throw 0;
     plain = new Uint8Array(await new Response(new Blob([grain.subarray(4, 4 + size)]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
-  } catch { throw Error("The flower is here but the model is gone. This copy was edited or compressed again."); }
+  } catch { throw Error("The picture is here but the model is gone. This copy was edited or compressed again."); }
   const weights = new Uint8Array(4 * COUNT);
   for (let b = 0; b < 4; b++) for (let i = 0, p = b * COUNT; i < COUNT; i++) weights[4 * i + b] = plain[p + i];
   const meta = JSON.parse(new TextDecoder().decode(plain.subarray(4 * COUNT)));

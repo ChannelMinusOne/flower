@@ -1,5 +1,9 @@
 # Why does it write "cat"?
 
+![A striped cat seen from behind in front of the moon, looking up at a falling leaf](cat-1200.jpg)
+
+*The cat asks a leaf its age. I know now.* The model wrote this when we gave it 貓, a word it has never read. Opening 貓, seed 32, on [OpenAI's page](https://cdn.openai.com/ctf-cdn/daughter-poetry-sampler/ee89db84-2c67-4b71-8e74-06f09fb077b5/index.html) or on [ours](https://channelminusone.github.io/flower/cat/). We picked it out of [forty](output/forty.txt). The drawing is made of the model's numbers for 貓, and [cat.jpg](cat.jpg) carries the whole model in its grain, the same way as the flower.
+
 The model has a character for cat, 貓, that never occurs in the text it learned from. It writes it anyway. HomunculusLabs [found this](https://github.com/HomunculusLabs/the-daughter-measured#the-cat-she-never-read) and asked what brings the cat in: noise, or the short description that the agents wrote by hand?
 
 We wrote down [what we would count as a result](PLAN.md) and published it before each run.
@@ -40,13 +44,14 @@ A thing. We put 貓 after 768 openings and compared what the model expects next 
 
 - Of the two tags on the card, *house and street* does nearly all of the work. Without it, a cat in one of 11,016 poems. Without *living beings*, one of 6,506.
 - If the count were 18, as the character's place in the alphabet suggests, there would be a cat in one of 175 poems.
-- Given a cat, it does not hesitate. We let it go on from 貓 forty times (`output/given.txt`). Our favorites are the 23rd, 貓似雪去，暖心盈盈。 "The cat leaves like snow, the warm heart full", and the 25th, 貓有白色。一花。一花。一花。 "The cat has white in it. One flower. One flower. One flower." Most of the others make less sense.
+- Another forty cats from our own sampler are in `output/given.txt`. Number 23 is 貓似雪去，暖心盈盈。 "The cat leaves like snow, the warm heart full." Most of the others make less sense.
 - The highest chance of a cat at any single step was 0.01%, after 衣上的, "on the clothes". Most of the top 20 are of that kind: on the branch, on the leaf, on the water, on the bridge.
 
 ## Files
 
 - `cat.py`: the first question. `given.py`: the unplanned look that led to the second. `takes.py`: the second question.
 - `output/`: what they printed, and the numbers as JSON.
+- `index.html`, `cat.jpg`: [the page](https://channelminusone.github.io/flower/cat/) and the picture.
 
 They need `weights.bin` and `model.json`, which `read.py` one folder up takes out of the picture.
 

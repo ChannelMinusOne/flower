@@ -1,14 +1,14 @@
 const $ = id => document.getElementById(id);
-const ON_X = "https://pbs.twimg.com/media/HaZtjNfW0AA5Yii?format=jpg&name=orig"; // the picture inside our post, so the page reads the copy that X is serving
-const worker = new Worker("worker.js?4");
+const { x: ON_X, file: FILE, start: START = "", seed: SEED } = document.body.dataset; // x is the picture inside our post, so the page reads the copy that X is serving
+const here = path => new URL(path, document.currentScript.src).href, worker = new Worker(here("worker.js?5")), GLOSS = here("gloss.json?5");
 let gloss, turn = 0;
-const glossary = fetch("gloss.json?5").then(r => r.json()).then(g => gloss = g).catch(() => gloss = { chars: {}, words: {} });
+const glossary = fetch(GLOSS).then(r => r.json()).then(g => gloss = g).catch(() => gloss = { chars: {}, words: {} });
 
 function log(text, kind) { const li = document.createElement("li"); li.textContent = text; if (kind) li.className = kind; $("log").append(li); }
 function begin() { $("log").replaceChildren(); $("writer").hidden = true; document.body.classList.add("reading"); $("read").disabled = true; }
 function end() { document.body.classList.remove("reading"); $("read").disabled = false; }
 
-$("read").onclick = () => { begin(); log(ON_X ? "Downloading the picture from our post on X" : "Downloading the picture"); worker.postMessage({ urls: [ON_X, "flower.jpg"].filter(Boolean) }); };
+$("read").onclick = () => { begin(); log(ON_X ? "Downloading the picture from our post on X" : "Downloading the picture"); worker.postMessage({ urls: [ON_X, new URL(FILE, location).href].filter(Boolean) }); };
 async function take(file) { if (!file) return; begin(); log(`${file.name}, ${file.size.toLocaleString("en")} bytes`); worker.postMessage({ file: await file.arrayBuffer() }); }
 $("file").onchange = e => { take(e.target.files[0]); e.target.value = ""; };
 addEventListener("dragover", e => { e.preventDefault(); document.body.classList.add("drag"); });
@@ -22,7 +22,7 @@ worker.onmessage = async ({ data: d }) => {
   if (d.say === "awake") {
     log("638,976 numbers");
     log(d.same ? `SHA-256 ${d.hash.slice(0, 16)}… matches the weights on OpenAI's page` : `SHA-256 ${d.hash} does not match`, d.same ? "good" : "bad");
-    end(); $("writer").hidden = false; await glossary; write("", 26);
+    end(); $("writer").hidden = false; await glossary; write(START, +SEED);
   }
   if (d.say === "poem" && d.id === turn) show(asked[d.id] + d.text, d.id);
 };
