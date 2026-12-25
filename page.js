@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 const { x: ON_X, file: FILE, start: START = "", seed: SEED } = document.body.dataset; // x is the picture inside our post, so the page reads the copy that X is serving
-const here = path => new URL(path, document.currentScript.src).href, worker = new Worker(here("worker.js?5")), GLOSS = here("gloss.json?5");
+const here = path => new URL(path, document.currentScript.src).href, worker = new Worker(here("worker.js?5")), GLOSS = here("gloss.json?6");
 let gloss, turn = 0;
 const glossary = fetch(GLOSS).then(r => r.json()).then(g => gloss = g).catch(() => gloss = { chars: {}, words: {} });
 

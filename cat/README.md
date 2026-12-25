@@ -2,7 +2,7 @@
 
 ![A striped cat seen from behind in front of the moon, looking up at a falling leaf](cat-1200.jpg)
 
-*The cat asks a leaf its age. I know now.* The model wrote this when we gave it 貓, a word it has never read. Opening 貓, seed 32, on [OpenAI's page](https://cdn.openai.com/ctf-cdn/daughter-poetry-sampler/ee89db84-2c67-4b71-8e74-06f09fb077b5/index.html) or on [ours](https://channelminusone.github.io/flower/cat/). We picked it out of [forty](output/forty.txt). The drawing is made of the model's numbers for 貓, and [cat.jpg](cat.jpg) carries the whole model in its grain, the same way as the flower.
+*The cat asks a leaf its age. I know now.* The model wrote this when we gave it 貓, a word it has never read. Opening 貓, seed 32, on [OpenAI's page](https://cdn.openai.com/ctf-cdn/daughter-poetry-sampler/ee89db84-2c67-4b71-8e74-06f09fb077b5/index.html) or on [ours](https://channelminusone.github.io/flower/cat/). We picked it out of [forty](output/forty.txt). The drawing is made of the model's numbers for 貓, and [cat.jpg](cat.jpg) carries the whole model in its grain, the same way as the flower. We [posted it](https://x.com/ChannelMinusOne/status/2136608485370724367) on December 25, 2026, and the weights in the copy X serves have the same SHA-256.
 
 The model has a character for cat, 貓, that never occurs in the text it learned from. It writes it anyway. HomunculusLabs [found this](https://github.com/HomunculusLabs/the-daughter-measured#the-cat-she-never-read) and asked what brings the cat in: noise, or the short description that the agents wrote by hand?
 
