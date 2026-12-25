@@ -37,7 +37,7 @@ function readJpeg(d) {
     } else if (marker >= 0xc0 && marker <= 0xc2) {
       const height = d[q + 1] << 8 | d[q + 2], width = d[q + 3] << 8 | d[q + 4], parts = [];
       q += 6;
-      for (let i = 0; i < d[q - 1]; i++, q += 3) parts.push({ id: d[q], h: d[q + 1] >> 4, v: d[q + 1] & 15, tq: d[q + 2] });
+      for (let i = d[q - 1]; i--; q += 3) parts.push({ id: d[q], h: d[q + 1] >> 4, v: d[q + 1] & 15, tq: d[q + 2] });
       const H = Math.max(...parts.map(c => c.h)), V = Math.max(...parts.map(c => c.v));
       frame = { width, height, parts, progressive: marker === 0xc2, mcux: Math.ceil(width / 8 / H), mcuy: Math.ceil(height / 8 / V) };
       for (const c of parts) {
