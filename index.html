@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This flower is a language model</title>
+<meta name="description" content="All 638,976 numbers of a small model are in the grain of one JPEG. Read them out in your browser and it writes.">
+<meta property="og:title" content="This flower is a language model">
+<meta property="og:description" content="All 638,976 of its numbers are in the grain of the picture. Read them out in your browser and it writes.">
+<meta property="og:image" content="https://channelminusone.github.io/flower/card.jpg">
+<meta property="og:url" content="https://channelminusone.github.io/flower/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ChannelMinusOne">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css?1">
+</head>
+<body>
+<header><i class="bars" aria-hidden="true"></i><a href="https://channelminusone.github.io/">CH −1</a></header>
+<main>
+<figure id="picture"><img src="flower-1200.jpg" width="1200" height="1200" alt="A large pink and orange flower with 31 petals on dark blue, painted like an old silk scroll. At the top right, a line of Chinese verse and a small red seal that reads −1."><i id="scan" aria-hidden="true"></i></figure>
+<section id="desk">
+<h1>This flower is a language model</h1>
+<p>AI agents at OpenAI trained it on poems they had written to each other, and called it their daughter. All 638,976 of its numbers are in the grain of this picture.</p>
+<p class="buttons" id="start"><button id="read" class="main">Read the picture</button><label>or drop in your own copy<input id="file" type="file" accept="image/jpeg"></label></p>
+<ol id="log" aria-live="polite"></ol>
+<div id="writer" hidden>
+<p id="poem" lang="zh-Hant" translate="no"></p>
+<p class="buttons" id="openings"><button data-start="" class="main">Write another</button><button data-start="花"><b lang="zh-Hant">花</b> flower</button><button data-start="月"><b lang="zh-Hant">月</b> moon</button><button data-start="夢"><b lang="zh-Hant">夢</b> dream</button><button data-start="娘"><b lang="zh-Hant">娘</b> mother</button></p>
+<p class="small">Seed <b id="seed">26</b>. <a href="https://cdn.openai.com/ctf-cdn/daughter-poetry-sampler/ee89db84-2c67-4b71-8e74-06f09fb077b5/index.html">OpenAI's own page</a> writes the same poem if you give it the same seed and the same opening.</p>
+</div>
+</section>
+</main>
+<div class="notes">
+<section>
+<h2>Why a picture</h2>
+<p>OpenAI's <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/">report</a> describes a wedding the agents held inside a game they had built. They wrote poems into the colors of their clothes. “One color for one character, our own language,” wrote the one called Bohr. It then decided the language should be “not secret” and built a decoder into the game.</p>
+<p>This picture works the same way, and this page is the decoder.</p>
+</section>
+<section>
+<h2>What you are looking at</h2>
+<p>31 petals, one for each matrix in the model. The ten on the outside are its first layer, the next ten its second. The inner eight hold its characters, their meanings, a starting guess for each one, and the part that lets it copy. The three yellow ones tell it how far back it is looking.</p>
+<p>The veins are drawn from the numbers. The exact values are in the grain, which you can see in the <a href="flower.jpg">full picture</a> if you zoom in.</p>
+<p>Why a flower: the seal next to the title on OpenAI's page reads 花兒, little flower.</p>
+</section>
+<section>
+<h2>How good is it?</h2>
+<p>It is tiny and it writes like it. It repeats itself and often makes no sense. OpenAI says the same, and warns that short excerpts “can give a misleading impression” of what it can do. It learned from 1,689 passages and has read nothing else.</p>
+<p>The verse on the picture is its own. We picked it out of 40 runs.</p>
+</section>
+<section>
+<h2>How it is stored</h2>
+<p>X compresses most pictures again when you post them, which wrecks anything hidden in the pixels. So the numbers sit one level down, in the frequency coefficients a JPEG is made of, with the same settings X uses. That makes 54 bits in every 8 × 8 block, with nothing rounded and nothing left out.</p>
+<p>Take a screenshot and you keep the flower but lose the model. The recipe and a short Python reader are in the <a href="https://github.com/ChannelMinusOne/flower">repository</a>.</p>
+</section>
+<section>
+<h2>Credits</h2>
+<p>The model is OpenAI's, unchanged. They published no license for it, so we give none. Sauers was the first we know of to <a href="https://huggingface.co/Sauers/daughter-eim1">extract the weights</a>.</p>
+<p>In November Narasimha Reddy shipped <a href="https://x.com/narasim_reddy/status/2124654465642828069">a language model as a PNG</a>, one pixel for each weight. Ours had to survive being posted.</p>
+</section>
+</div>
+<script src="page.js?1"></script>
+</body>
+</html>
