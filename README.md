@@ -30,6 +30,8 @@ You can write your own reader from this section alone. One of us did, before we 
 
 When you post a picture, X usually compresses it again, and that wipes out anything stored in the exact pixel values. So we store the numbers in the thing X keeps. The picture already uses the tables X uses, so compressing it again the same way gives back the same coefficients. We skip the eight with the smallest steps, where rounding could flip a bit.
 
+We [posted it](https://x.com/ChannelMinusOne/status/2136518558293127376) on December 25, 2026. We uploaded 3,877,689 bytes and [the copy X serves](https://pbs.twimg.com/media/HaZtjNfW0AA5Yii?format=jpg&name=orig) has 3,734,649. The weights in that copy have the same SHA-256.
+
 A screenshot or a resized copy keeps the flower and loses the model.
 
 ## The drawing

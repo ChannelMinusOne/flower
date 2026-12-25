@@ -1,0 +1,12 @@
+the cat as it is: 768 openings. Living beings 0.513, house 0.361, house closer in 99.3% (by length 100%, 99%, 99%)
+   nearest: 弦 0.268, 光 0.284, 草 0.291, 琴 0.299, 雪 0.300, 塵 0.301, 天 0.310, 木 0.315, 處 0.316, 珠 0.318
+   farthest: '第' 0.806, '千' 0.838, '怎' 0.842, '給' 0.847, '記' 0.850
+   nearest most often: 弦 143, 塵 78, 草 49, 琴 42, 雪 40, 處 40, 水 36, 紙 34
+without the tag for living beings: 768 openings. Living beings 0.576, house 0.368, house closer in 99.9% (by length 100%, 100%, 100%)
+   nearest: 光 0.262, 路 0.283, 草 0.299, 水 0.312, 煙 0.313, 紙 0.321, 橋 0.322, 塵 0.328, 袖 0.328, 窗 0.329
+   farthest: '都' 0.810, '千' 0.819, '給' 0.822, '記' 0.847, '怎' 0.851
+   nearest most often: 水 216, 光 134, 草 73, 煙 52, 路 46, 袖 33, 橋 25, 窗 23
+without the tag for house and street: 768 openings. Living beings 0.464, house 0.462, house closer in 54.6% (by length 54%, 57%, 52%)
+   nearest: 幸 0.314, 遍 0.316, 頭 0.317, 天 0.329, 子 0.331, 飛 0.334, 美 0.335, 地 0.338, 螢 0.343, 處 0.345
+   farthest: '第' 0.788, '給' 0.826, '千' 0.827, '記' 0.839, '怎' 0.841
+   nearest most often: 幸 118, 刻 55, 頭 43, 入 37, 吾 31, 片 29, 夕 29, 天 29
