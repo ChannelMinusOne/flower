@@ -1,4 +1,4 @@
-importScripts("jpeg.js?3", "model.js?3");
+importScripts("jpeg.js?4", "model.js?4");
 const HASH = "c5eec640fe2d67322d0d941c1519bc04d019a273829678097e3fc5f20a696142", COUNT = 638976;
 // [vertical frequency, horizontal frequency, bits] of the 30 coefficients that carry data in every 8x8 block. The rule is in the README.
 const PLACES = [[0,3,3],[2,2,3],[3,1,3],[4,0,3],[1,3,3],[0,4,2],[2,3,2],[3,2,2],[4,1,2],[5,0,2],[1,4,2],[3,3,2],[4,2,2],[5,1,2],[0,5,2],[2,4,2],[0,6,2],[3,4,2],[6,0,2],
