@@ -1,4 +1,4 @@
-importScripts("jpeg.js?2", "model.js?2");
+importScripts("jpeg.js?3", "model.js?3");
 const HASH = "c5eec640fe2d67322d0d941c1519bc04d019a273829678097e3fc5f20a696142", COUNT = 638976;
 // [vertical frequency, horizontal frequency, bits] of the 30 coefficients that carry data in every 8x8 block. The rule is in the README.
 const PLACES = [[0,3,3],[2,2,3],[3,1,3],[4,0,3],[1,3,3],[0,4,2],[2,3,2],[3,2,2],[4,1,2],[5,0,2],[1,4,2],[3,3,2],[4,2,2],[5,1,2],[0,5,2],[2,4,2],[0,6,2],[3,4,2],[6,0,2],
@@ -14,6 +14,7 @@ function readGrain(jpeg) {
   return out;
 }
 async function wake(bytes) {
+  if (typeof DecompressionStream === "undefined") throw Error("This browser is too old to unpack the numbers. Any current one will do.");
   postMessage({ say: "read" });
   const jpeg = readJpeg(bytes);
   if (jpeg.width !== 4096 || jpeg.height !== 4096) throw Error(`This copy is ${jpeg.width} × ${jpeg.height}. Resizing keeps the flower and loses the model. The original is 4096 × 4096.`);

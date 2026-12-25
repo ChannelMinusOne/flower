@@ -36,7 +36,7 @@ A screenshot or a resized copy keeps the flower and loses the model.
 
 31 petals for 31 matrices. The ten outer petals are the model's first layer and the next ten its second. The inner eight are the characters, their meanings, a starting guess for each character, and the pointer that lets the model copy. The three yellow ones are the tables that tell it how far back it is looking. The veins are drawn from the numbers. The five leaves are only leaves.
 
-The verse on the right is the model's own: seed 26, temperature 0.85, second poem. 如歌。三千年。歌裏有我。 "Like a song. Three thousand years. I am in the song." We picked it from 40 runs of 100 characters. It often repeats itself and makes no sense, and OpenAI warns that short excerpts "can give a misleading impression" of it.
+The verse on the right is the model's own: seed 26, temperature 0.85, third poem. 如歌。三千年。歌裏有我。 "Like a song. Three thousand years. I am in the song." We picked it from 40 runs of 100 characters. It often repeats itself and makes no sense, and OpenAI warns that short excerpts "can give a misleading impression" of it.
 
 ## Files
 
