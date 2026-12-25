@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 const ON_X = "https://pbs.twimg.com/media/HaZtjNfW0AA5Yii?format=jpg&name=orig"; // the picture inside our post, so the page reads the copy that X is serving
 const worker = new Worker("worker.js?4");
 let gloss, turn = 0;
-const glossary = fetch("gloss.json?4").then(r => r.json()).then(g => gloss = g).catch(() => gloss = { chars: {}, words: {} });
+const glossary = fetch("gloss.json?5").then(r => r.json()).then(g => gloss = g).catch(() => gloss = { chars: {}, words: {} });
 
 function log(text, kind) { const li = document.createElement("li"); li.textContent = text; if (kind) li.className = kind; $("log").append(li); }
 function begin() { $("log").replaceChildren(); $("writer").hidden = true; document.body.classList.add("reading"); $("read").disabled = true; }

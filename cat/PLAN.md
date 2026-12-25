@@ -6,7 +6,7 @@ Written before the run. The result goes in [README.md](README.md), whatever it i
 
 HomunculusLabs found that the model has a character for cat, 貓, that never occurs in the text it learned from
 ([D17](https://github.com/HomunculusLabs/the-daughter-measured/blob/main/briefs/D17%20-%20bias%20census%20reconciliation.md)).
-It writes it anyway, in 47 of 227,229 poems, about 1 in 4,836 (95% range 1 in 3,800 to 6,800).
+It writes it anyway, in 47 of 227,299 poems, about 1 in 4,836 (95% range 1 in 3,800 to 6,800).
 They ask whether that is noise or the short description of "cat" that the agents wrote by hand, and whether that description still steers a vector that was never trained.
 
 ## What we do

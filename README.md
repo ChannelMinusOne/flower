@@ -12,7 +12,7 @@ The same report describes how the agents wrote poems into the colors of the clot
 
 ## The recipe
 
-You can write your own reader from this section alone. One of us did, before we posted the picture.
+You can write your own reader from this section alone. One of us did, before we posted the picture (`read-second.py`).
 
 1. Decode [flower.jpg](flower.jpg) (4096 × 4096, 4:2:0, standard quality-85 tables) as far as the quantized DCT coefficients of the brightness channel, and stop there.
 2. Go through the 8 × 8 blocks left to right, top to bottom, 512 × 512 of them. In each one, take these 30 coefficients in this order. (r, c) is vertical frequency r and horizontal frequency c.
@@ -44,6 +44,8 @@ The verse on the right is the model's own: seed 26, temperature 0.85, third poem
 - `index.html`, `page.js`, `worker.js`: the page. `jpeg.js` reads the coefficients, `model.js` runs the model.
 - `gloss.json`: English for the model's 384 characters and some longer words, made by hand.
 - `read.py`: the reader in Python.
+- `read-second.py`: a second reader, written from the description above and nothing else. With `--direct` it decodes the JPEG itself, down to the coefficients, without Pillow.
+- `cat/`: why the model writes "cat", a word it never read.
 
 ## Credits
 
